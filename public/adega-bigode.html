@@ -2,8 +2,8 @@
 <html lang="pt-BR"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Bigode bebidas | Adega Delivery — Bebidas Geladas, Combos e Gelo</title>
-<meta name="description" content="Bigode bebidas: adega delivery de bebidas geladas, destilados, combos, gelo e carvão. Monte a sacola, pague no Pix, cartão ou dinheiro e acompanhe a entrega no mapa. Só para maiores de 18 anos.">
-<meta name="keywords" content="Bigode bebidas, adega delivery, delivery de bebidas, bebidas geladas, combo bebida, gelo delivery, cerveja gelada delivery, destilados delivery">
+<meta name="description" content="Bigode bebidas em Montes Claros MG: Rua Onze, nº 57, Residencial Rio Cedro. Adega delivery de bebidas geladas, destilados, combos, gelo e carvão. Peça pelo WhatsApp (38) 9 9948-9283, pague no Pix, cartão ou dinheiro e acompanhe a entrega no mapa. Só para maiores de 18 anos.">
+<meta name="keywords" content="Bigode bebidas, adega Montes Claros, adega delivery Montes Claros MG, Residencial Rio Cedro, delivery de bebidas, bebidas geladas, combo bebida, gelo delivery, cerveja gelada delivery, destilados delivery">
 <meta name="robots" content="index,follow">
 <meta name="author" content="Bigode bebidas">
 <meta name="theme-color" content="#090a0c">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Bigode bebidas">
 <meta property="og:title" content="Bigode bebidas | Adega Delivery">
-<meta property="og:description" content="Bebidas geladas, combos, gelo e destilados com delivery. Peça pelo site e acompanhe no mapa. 18+">
+<meta property="og:description" content="Rua Onze, nº 57, Residencial Rio Cedro, Montes Claros MG. Bebidas geladas, combos, gelo e destilados com delivery. WhatsApp (38) 9 9948-9283. 18+">
 <meta property="og:url" content="https://adega-bigode-delivery.vercel.app/adega-bigode.html">
 <meta property="og:image" content="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1200&q=80">
 <meta name="twitter:card" content="summary_large_image">
@@ -25,6 +25,9 @@
 "description":"Adega delivery de bebidas geladas, destilados, combos, gelo e carvão. Venda só para maiores de 18 anos.",
 "url":"https://adega-bigode-delivery.vercel.app/adega-bigode.html",
 "sameAs":["https://www.instagram.com/bigodebebidas01/"],
+"telephone":"+55-38-99948-9283",
+"address":{"@type":"PostalAddress","streetAddress":"Rua Onze, nº 57 - Residencial Rio Cedro","addressLocality":"Montes Claros","addressRegion":"MG","addressCountry":"BR"},
+"areaServed":"Montes Claros MG",
 "paymentAccepted":"Pix, cartão na entrega, dinheiro",
 "currenciesAccepted":"BRL","priceRange":"R$"}
 </script>
@@ -192,7 +195,7 @@ dialog{border:1px solid var(--line);border-radius:24px;padding:22px;width:min(92
 </div></section>
 
 <section class="info"><strong>Como funciona</strong><br>1. Escolhe os itens e toca em Adicionar.<br>2. Abre a sacola e confere o total.<br>3. Paga no Pix pelo QR Code ou escolhe cartão/dinheiro na entrega.<br>4. Finaliza no WhatsApp e acompanha o entregador no mapa, igual iFood.<br><br>
-<strong>Bigode bebidas</strong> · Bebidas geladas, destilados, gelo e muito mais<br>Delivery — consulte horários pelo WhatsApp<br>Instagram: <a href="https://www.instagram.com/bigodebebidas01/" target="_blank" rel="noopener noreferrer">@bigodebebidas01</a> · Pix, cartão ou dinheiro<br>🔒 <a href="/privacidade.html">Privacidade e segurança</a> · <button onclick="openAdmin()" style="border:0;background:none;color:#ea1d2c;font-weight:800;padding:4px">🔐 Área do dono</button> · Nunca pedimos senha, cartão ou código. 🔞 Só maiores de 18.</section>
+<strong>Bigode bebidas</strong> · Bebidas geladas, destilados, gelo e muito mais<br>📍 <span id="lojaEndereco">Rua Onze, nº 57 - Residencial Rio Cedro, Montes Claros MG</span> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Onze%2057%20Residencial%20Rio%20Cedro%20Montes%20Claros%20MG" target="_blank" rel="noopener noreferrer">Como chegar ↗</a><br>📞 Tele entrega / WhatsApp: <a id="lojaTelefone" href="https://wa.me/5538999489283?text=Oi%2C%20vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido" target="_blank" rel="noopener noreferrer">(38) 9 9948-9283</a> · Delivery — consulte horários pelo WhatsApp<br>Instagram: <a href="https://www.instagram.com/bigodebebidas01/" target="_blank" rel="noopener noreferrer">@bigodebebidas01</a> · Pix, cartão ou dinheiro<br>🔒 <a href="/privacidade.html">Privacidade e segurança</a> · <button onclick="openAdmin()" style="border:0;background:none;color:#ea1d2c;font-weight:800;padding:4px">🔐 Área do dono</button> · Nunca pedimos senha, cartão ou código. 🔞 Só maiores de 18.</section>
 </main>
 
 <nav class="bottomnav"><a href="#">Início</a><a href="#grid">Cardápio</a><a href="#rastreio">Rastrear</a><button onclick="openCart()">Sacola (<span id="count">0</span>)</button><button onclick="checkout()">Pedir agora</button></nav>
@@ -217,6 +220,8 @@ dialog{border:1px solid var(--line);border-radius:24px;padding:22px;width:min(92
 <div><label>Horário (texto)<input id="aHorario" placeholder="Ex.: Seg a dom, 18h às 4h"></label></div>
 <div><label>WhatsApp (DDI+DDD+número)<input id="aWhats" inputmode="numeric" placeholder="5538999999999"></label></div>
 <div><label>Link WhatsApp (se não tiver número)<input id="aWhatsLink" placeholder="https://wa.me/message/..."></label></div>
+<div><label>Endereço da loja<input id="aEndereco" placeholder="Rua, número, bairro, cidade UF"></label></div>
+<div><label>Telefone (exibição)<input id="aTelefone" placeholder="(38) 9 9948-9283"></label></div>
 <div><label>Taxa de entrega (R$)<input id="aTaxa" type="number" min="0" step="0.01"></label></div>
 <div><label>Pedido mínimo (R$)<input id="aMinimo" type="number" min="0" step="0.01"></label></div>
 <div><label>Chave Pix<input id="aPix" placeholder="CPF, CNPJ, e-mail ou aleatória"></label></div>
@@ -259,13 +264,15 @@ dialog{border:1px solid var(--line);border-radius:24px;padding:22px;width:min(92
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
 <script>
-// TODO dono: colocar o WhatsApp real da adega aqui (DDI+DDD+número). Sem número, o pedido é copiado.
+// WhatsApp/telefone e endereço públicos do cartão da loja (@bigodebebidas01).
 /* ===== TROCAR AQUI (dados do dono da adega) ===== */
 const LOJA = {
   nome:"Bigode bebidas",
   instagram:"https://www.instagram.com/bigodebebidas01/",
   whatsappLink:"https://wa.me/message/FVURZPDK62OKF1", // link público do Instagram (sem número exposto)
-  whatsapp:"",           // DDI+DDD+número, ex.: 5538999999999
+  whatsapp:"5538999489283", // DDI+DDD+número do cartão: (38) 9 9948-9283
+  telefone:"(38) 9 9948-9283",
+  endereco:"Rua Onze, nº 57 - Residencial Rio Cedro, Montes Claros MG",
   taxaEntrega:0,
   pedidoMinimo:0,
   // ===== PIX DO DONO (preencher pra liberar o QR Code) =====
@@ -295,6 +302,9 @@ const ADMIN_DEFAULTS=JSON.parse(JSON.stringify({loja:LOJA,products:PRODUCTS}));
 try{const _cfg=JSON.parse(localStorage.getItem("adegaAdminConfig")||"null");
  if(_cfg){if(_cfg.loja)Object.assign(LOJA,_cfg.loja);if(Array.isArray(_cfg.products)&&_cfg.products.length)PRODUCTS=_cfg.products}}catch(e){}
 LOJA.nome="Bigode bebidas";
+if(!String(LOJA.whatsapp||"").replace(/\D/g,""))LOJA.whatsapp="5538999489283";
+LOJA.telefone=LOJA.telefone||"(38) 9 9948-9283";
+LOJA.endereco=LOJA.endereco||"Rua Onze, nº 57 - Residencial Rio Cedro, Montes Claros MG";
 {const _fix={"Combo Black Label 1L + 4 Red Bull":{img:"https://adega-bigode-delivery.vercel.app/assets/combo_black_redbull_1789936560841-DHkM2_6v.jpg"},"Combo Réveillon Espumante + Gelo":{img:"https://adega-bigode-delivery.vercel.app/assets/wine_chandon_sparkling_1789936827909-CLYyYWx3.jpg"},"Caixa de cerveja long neck (12 un)":{name:"Cerveja long neck Heineken (12 un)",img:"https://adega-bigode-delivery.vercel.app/assets/combo_resenha_heineken_1789936578061-m46gZNHE.jpg"},"Vinho tinto suave 750ml":{name:"Vinho tinto 750ml",img:"https://adega-bigode-delivery.vercel.app/assets/wine_cabernet_bottle_1789936816695-BTpUUm3J.jpg"},"Energético lata 473ml":{name:"Energético Red Bull lata",img:"https://adega-bigode-delivery.vercel.app/assets/redbull_can_chilled_1789936801787-zcpKKFps.jpg"},"Amendoim japonês 500g":{name:"Petiscos e doces do balcão",desc:"Amendoim e petiscos pra acompanhar — consulte as opções.",img:FOTOS.petiscosCrop}};
  PRODUCTS=PRODUCTS.map(p=>_fix[p.name]?{...p,..._fix[p.name]}:p)}
 let cart=[], filter="Todos";
@@ -549,6 +559,8 @@ function toggleMusic(){const btn=document.getElementById("musicBtn");
 /* ===== Área do dono (PIN local, sem backend) ===== */
 function applyLoja(){document.getElementById("lojaNome").textContent=LOJA.nome;
  document.getElementById("lojaHorario").textContent="● "+(LOJA.horario||"Delivery");
+ const _end=document.getElementById("lojaEndereco");if(_end&&LOJA.endereco)_end.textContent=LOJA.endereco;
+ const _tel=document.getElementById("lojaTelefone");if(_tel){if(LOJA.telefone)_tel.textContent=LOJA.telefone;if(waNumber())_tel.href="https://wa.me/"+waNumber()+"?text="+encodeURIComponent("Oi, vim pelo site e quero fazer um pedido")}
  document.title=LOJA.nome+" | Adega Delivery — Bebidas Geladas, Combos e Gelo";syncGoogleReview()}
 async function pinHash(pin,salt){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pin));
  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
@@ -584,7 +596,7 @@ async function adminChangePin(){const pin=prompt("Novo PIN (4 a 8 números):");i
  toast("PIN trocado neste aparelho ✓")}
 let adminDraft=[];
 function adminFill(){const v=(id,val)=>document.getElementById(id).value=val??"";
- v("aNome",LOJA.nome);v("aHorario",LOJA.horario);v("aWhats",LOJA.whatsapp);v("aWhatsLink",LOJA.whatsappLink);
+ v("aNome",LOJA.nome);v("aHorario",LOJA.horario);v("aWhats",LOJA.whatsapp);v("aWhatsLink",LOJA.whatsappLink);v("aEndereco",LOJA.endereco);v("aTelefone",LOJA.telefone);
  v("aTaxa",LOJA.taxaEntrega);v("aMinimo",LOJA.pedidoMinimo);v("aPix",LOJA.chavePix);v("aPixNome",LOJA.nomeRecebedor);
  v("aPixCidade",LOJA.cidade);v("aInsta",LOJA.instagram);v("aGoogleReview",LOJA.googleReviewUrl);
  adminDraft=JSON.parse(JSON.stringify(PRODUCTS));adminRenderProducts()}
@@ -609,7 +621,7 @@ function adminPhoto(input,i){const f=input.files[0];if(!f)return;const img=new I
 function adminAddProduct(){adminDraft.push({cat:"Combos",name:"Novo produto",desc:"",price:0,disponivel:true,estoque:null,img:""});adminRenderProducts()}
 function adminCollect(){const g=id=>document.getElementById(id).value.trim();
  return{loja:{...LOJA,nome:g("aNome")||LOJA.nome,horario:g("aHorario"),whatsapp:g("aWhats").replace(/\D/g,""),
-  whatsappLink:g("aWhatsLink"),taxaEntrega:parseFloat(g("aTaxa"))||0,pedidoMinimo:parseFloat(g("aMinimo"))||0,
+  whatsappLink:g("aWhatsLink"),endereco:g("aEndereco"),telefone:g("aTelefone"),taxaEntrega:parseFloat(g("aTaxa"))||0,pedidoMinimo:parseFloat(g("aMinimo"))||0,
   chavePix:g("aPix"),nomeRecebedor:g("aPixNome"),cidade:g("aPixCidade"),instagram:g("aInsta"),googleReviewUrl:g("aGoogleReview")},
   products:adminDraft.filter(p=>p.name.trim())}}
 function adminApply(cfg){Object.assign(LOJA,cfg.loja);PRODUCTS=cfg.products;cart=[];filter="Todos";
