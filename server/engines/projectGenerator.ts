@@ -16,7 +16,7 @@ const VISUAL_HEAD = `
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     :root { --visual-font-body: 'Inter', system-ui, sans-serif; --visual-font-heading: 'Poppins', 'Inter', sans-serif; }
-    body { font-family: var(--visual-font-body); }
+    body { font-family: var(--visual-font-body); overflow-x:hidden; font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%; } img,video{max-width:100%} @media(max-width:640px){h1{font-size:clamp(28px,9vw,42px)!important;line-height:1.1}button,a{min-height:44px}}
     h1, h2, h3 { font-family: var(--visual-font-heading); }
     .glass {
       background: rgba(255, 255, 255, 0.08);
@@ -335,8 +335,8 @@ ${VISUAL_HEAD}</head>
         return;
       }
       let total = 0;
-      const list = cart.map(i => { total += i.price; return '- ' + i.name + ' (R$ ' + i.price.toFixed(2) + ')'; }).join('%0A');
-      const message = 'Olá! Gostaria de pedir na ${encodeURIComponent(intent.businessName)}:%0A%0A' + list + '%0A%0ATotal: R$ ' + total.toFixed(2);
+      const list = cart.map(i => { total += i.price; return '- ' + i.name + ' (R$ ' + i.price.toFixed(2).replace('.', ',') + ')'; }).join('%0A');
+      const message = 'Olá! Gostaria de pedir na ${encodeURIComponent(intent.businessName)}:%0A%0A' + list + '%0A%0ATotal: R$ ' + total.toFixed(2).replace('.', ',');
       window.open('https://wa.me/5511999999999?text=' + message, '_blank');
     }
 

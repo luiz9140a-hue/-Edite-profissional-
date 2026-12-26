@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bigode Delivery | Adega e Bebidas Geladas</title>
+<meta name="description" content="Bebidas geladas, combos, gelo e carvão com entrega rápida. Peça pelo carrinho.">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f6f6;color:#1c1c1c;overflow-x:hidden;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+img{max-width:100%;display:block}button{font:inherit;cursor:pointer}
+.top{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px solid #e8e8e8;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:12px;background:#141414;color:#f5c518;display:grid;place-items:center;font-weight:900;font-size:20px;flex:0 0 auto}
+.top h1{font-size:17px;margin:0;line-height:1.15}.top small{color:#0a7d33;font-weight:700}
+.cartbtn{margin-left:auto;background:#ea1d2c;color:#fff;border:0;border-radius:999px;padding:10px 14px;font-weight:800;white-space:nowrap}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.reveillon{margin:16px auto 0;border-radius:20px;overflow:hidden;position:relative;color:#fff;background:#0b1026}
+.reveillon img{width:100%;height:230px;object-fit:cover;opacity:.82}
+.reveillon .txt{position:absolute;inset:auto 0 0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.82))}
+.reveillon h2{margin:0;font-size:clamp(24px,6vw,40px);line-height:1.05}.reveillon p{margin:6px 0 0;font-size:15px}
+.hero{padding:22px 0 6px}.hero h2{font-size:clamp(28px,7vw,46px);margin:0;line-height:1.05;letter-spacing:-.02em}
+.hero p{color:#555;font-size:16px;line-height:1.5}
+.badges{display:flex;gap:8px;flex-wrap:wrap}.badge{background:#fff;border:1px solid #e5e5e5;border-radius:999px;padding:7px 11px;font-size:13px;font-weight:700}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cat{flex:0 0 auto;border:1px solid #ddd;background:#fff;border-radius:999px;padding:9px 14px;font-weight:700}.cat.on{background:#141414;color:#fff;border-color:#141414}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;padding:14px 0 28px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(3,1fr)}.reveillon img{height:320px}}
+.card{background:#fff;border:1px solid #e9e9e9;border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{margin:0;font-size:17px;line-height:1.25}.card p{margin:0;color:#666;font-size:14px;line-height:1.45;flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.price{font-weight:900;font-size:18px}
+.add{background:#ea1d2c;color:#fff;border:0;border-radius:12px;padding:11px 16px;font-weight:800;min-height:44px}
+.info{background:#fff;border-radius:18px;padding:18px;margin-bottom:28px;line-height:1.6;font-size:15px}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid #e5e5e5;display:grid;grid-template-columns:repeat(4,1fr);padding-bottom:env(safe-area-inset-bottom)}
+.bottomnav a,.bottomnav button{border:0;background:none;text-align:center;padding:10px 4px;color:#333;text-decoration:none;font-size:12px;font-weight:700;min-height:56px}
+dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,440px)}dialog::backdrop{background:rgba(0,0,0,.55)}
+.item{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #eee;font-size:15px}
+.checkout{width:100%;background:#0a7d33;color:#fff;border:0;border-radius:14px;padding:15px;font-weight:900;margin-top:16px}
+.close{width:100%;background:#eee;border:0;border-radius:14px;padding:13px;font-weight:800;margin-top:8px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(88px + env(safe-area-inset-bottom));background:#141414;color:#fff;padding:11px 16px;border-radius:999px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:92vw;text-align:center}
+.toast.show{opacity:1}
+</style></head><body>
+<header class="top"><div class="logo">B</div><div><h1>Bigode Delivery</h1><small>● Aberto agora · ter a dom, 18h às 04h</small></div>
+<button class="cartbtn" onclick="openCart()">Sacola · <span id="totalTop">R$ 0,00</span></button></header>
+
+<main class="wrap">
+<section class="reveillon" aria-label="Réveillon">
+<img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=80" alt="Fogos de artifício na virada do ano">
+<div class="txt"><h2>Virada do ano sem ficar sem gelo 🥂</h2><p>Combos, espumante, cerveja gelada e gelo pra sua festa de Réveillon. Pede que a gente entrega.</p></div></section>
+
+<section class="hero"><h2>A noite começa aqui.</h2>
+<p>Cerveja trincando, combo pronto e entrega rápida na sua casa. Monta a sacola e finaliza em poucos toques.</p>
+<div class="badges"><span class="badge">❄️ Cerveja a -4°C</span><span class="badge">🛵 Entrega média de 30 min</span><span class="badge">💳 Pix e cartão</span><span class="badge">🔞 Só para maiores de 18</span></div></section>
+
+<nav class="cats" id="cats" aria-label="Categorias"></nav>
+<section class="grid" id="grid"></section>
+
+<section class="info"><strong>Como funciona</strong><br>1. Escolhe os itens e toca em Adicionar.<br>2. Abre a sacola e confere o total.<br>3. Finaliza o pedido — a mensagem já vai montada.<br><br>
+<strong>Bigode Delivery</strong> · Rua da Noite, 420 - Centro / Vila Boêmia<br>Terça a domingo, das 18h às 04h · Pix e cartão</section>
+</main>
+
+<nav class="bottomnav"><a href="#">Início</a><a href="#grid">Cardápio</a><button onclick="openCart()">Sacola (<span id="count">0</span>)</button><button onclick="checkout()">Pedir agora</button></nav>
+<div class="toast" id="toast"></div>
+
+<dialog id="cart"><h2 style="margin-top:0">Sua sacola</h2><div id="items"></div>
+<div class="item"><strong>Total</strong><strong id="total">R$ 0,00</strong></div>
+<label>Seu nome<input id="nome" placeholder="Ex.: João" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 10px"></label>
+<label>Endereço de entrega<input id="endereco" placeholder="Rua, número, bairro" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 10px"></label>
+<label>Pagamento<select id="pagamento" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 4px"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
+<button class="checkout" onclick="checkout()">Finalizar pedido no WhatsApp</button>
+<button class="close" onclick="document.getElementById('cart').close()">Continuar comprando</button></dialog>
+
+<script>
+// TODO dono: colocar o WhatsApp real da adega aqui (DDI+DDD+número). Sem número, o pedido é copiado.
+/* ===== TROCAR AQUI (dados do dono da adega) ===== */
+const LOJA = { nome:"Bigode Delivery", whatsapp:"", taxaEntrega:0, pedidoMinimo:0 };
+const WHATSAPP_NUMBER = LOJA.whatsapp;
+const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const PRODUCTS = [
+ {cat:"Combos",name:"Combo Black Label 1L + 4 Red Bull",desc:"O queridinho da noite: garrafa lacrada, energéticos gelados e copos.",price:199.90},
+ {cat:"Combos",name:"Combo Réveillon Espumante + Gelo",desc:"Pra brindar a virada: espumante gelado e saco de gelo.",price:89.90},
+ {cat:"Cervejas",name:"Caixa de cerveja long neck (12 un)",desc:"Gelada de verdade, pronta pra abrir.",price:71.88},
+ {cat:"Cervejas",name:"Cerveja lata 350ml (fardo 12)",desc:"Pra turma toda, sem passar no mercado.",price:47.88},
+ {cat:"Destilados",name:"Vodka 1L",desc:"Garrafa lacrada, acompanha copos.",price:54.90},
+ {cat:"Vinhos",name:"Vinho tinto suave 750ml",desc:"Pra acompanhar a ceia e a virada.",price:39.90},
+ {cat:"Gelo e carvão",name:"Saco de gelo 5kg",desc:"Não deixa a festa esquentar.",price:14.90},
+ {cat:"Gelo e carvão",name:"Carvão 3kg",desc:"Pro churrasco da virada.",price:19.90},
+ {cat:"Energéticos",name:"Energético lata 473ml",desc:"Gelado, pra segurar a noite.",price:11.90},
+ {cat:"Snacks",name:"Amendoim japonês 500g",desc:"Petisco pra acompanhar.",price:16.90},
+];
+let cart=[], filter="Todos";
+const cats=["Todos",...new Set(PRODUCTS.map(p=>p.cat))];
+function renderCats(){document.getElementById("cats").innerHTML=cats.map(c=>`<button class="cat ${c===filter?"on":""}" onclick="filter='${c}';renderCats();render()">${c}</button>`).join("")}
+function render(){document.getElementById("grid").innerHTML=PRODUCTS.filter(p=>filter==="Todos"||p.cat===filter).map(p=>`
+<article class="card"><small style="color:#ea1d2c;font-weight:800">${p.cat}</small><h3>${p.name}</h3><p>${p.desc}</p>
+<div class="row"><span class="price">${fmt(p.price)}</span><button class="add" onclick="add('${p.name.replace(/'/g,"")}')">Adicionar</button></div></article>`).join("")}
+function add(name){const p=PRODUCTS.find(x=>x.name===name);cart.push(p);sync();toast(name+" na sacola ✓")}
+function sync(){const t=cart.reduce((a,p)=>a+p.price,0);
+ document.getElementById("count").textContent=cart.length;
+ document.getElementById("totalTop").textContent=fmt(t);
+ document.getElementById("total").textContent=fmt(t);
+ document.getElementById("items").innerHTML=cart.length?cart.map((p,i)=>`<div class="item"><span>${p.name}</span><span>${fmt(p.price)} <button aria-label="Remover" onclick="cart.splice(${i},1);sync()">✕</button></span></div>`).join(""):"<p>Sacola vazia. Escolhe um combo pra começar.</p>"}
+function openCart(){sync();document.getElementById("cart").showModal()}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1800)}
+async function checkout(){if(!cart.length){toast("Sacola vazia — adiciona um item primeiro");return}
+ const t=cart.reduce((a,p)=>a+p.price,0);
+ const nome=document.getElementById("nome").value.trim(), end=document.getElementById("endereco").value.trim(), pag=document.getElementById("pagamento").value;
+ if(!end){toast("Coloca o endereço de entrega");openCart();return}
+ const total=t+LOJA.taxaEntrega;
+ const msg="Olá, "+LOJA.nome+"! Quero pedir:\n"+cart.map(p=>"- "+p.name+" ("+fmt(p.price)+")").join("\n")+"\nSubtotal: "+fmt(t)+(LOJA.taxaEntrega?"\nEntrega: "+fmt(LOJA.taxaEntrega):"")+"\nTotal: "+fmt(total)+"\nPagamento: "+pag+"\nNome: "+(nome||"-")+"\nEndereço de entrega: "+end;
+ if(WHATSAPP_NUMBER){window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(msg),"_blank")}
+ else{try{await navigator.clipboard.writeText(msg);toast("Pedido copiado! Cola no WhatsApp da adega")}catch(e){alert(msg)}}}
+renderCats();render();sync();
+</script></body></html>
