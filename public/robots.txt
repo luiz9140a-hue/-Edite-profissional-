@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /adega-bigode.html
+Allow: /privacidade.html
+# TODO dono: trocar pelo domínio final publicado
+Sitemap: https://adega-bigode-delivery.vercel.app/sitemap.xml
