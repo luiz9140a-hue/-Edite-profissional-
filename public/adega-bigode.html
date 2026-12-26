@@ -147,7 +147,7 @@ dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,440px)}dialog::ba
 <p class="small">Quando receber, conta como foi. Sua avaliação vai pro WhatsApp da adega e fica salva neste aparelho.</p>
 <div class="stars" id="stars" role="radiogroup" aria-label="Nota de 1 a 5 estrelas"></div>
 <textarea id="reviewText" rows="3" maxlength="300" placeholder="Comentário opcional: chegou gelado? demorou?"></textarea>
-<div class="trackbtns"><button class="green" onclick="sendReview()">Enviar avaliação no WhatsApp</button></div>
+<div class="trackbtns"><button class="green" onclick="sendReview()">Enviar avaliação no WhatsApp</button><button class="primary" onclick="openGoogleReview()">⭐ Avaliar no Google</button></div><p class="small" id="googleReviewNote"></p>
 <p class="small" id="reviewSaved"></p></div>
 <div id="delivererPanel" hidden>
 <hr style="border:0;border-top:1px solid #eee;margin:20px 0">
@@ -198,6 +198,7 @@ dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,440px)}dialog::ba
 <div><label>Nome recebedor Pix<input id="aPixNome" maxlength="25"></label></div>
 <div><label>Cidade recebedor<input id="aPixCidade" maxlength="15"></label></div>
 <div><label>Instagram<input id="aInsta" placeholder="https://www.instagram.com/..."></label></div>
+<div><label>Link de avaliação do Google<input id="aGoogleReview" placeholder="Link oficial do Perfil da Empresa (g.page/...)"></label></div>
 </div>
 <h3 style="margin-top:22px">Produtos</h3>
 <div id="adminProducts"></div>
@@ -246,7 +247,8 @@ const LOJA = {
   chavePix:"",           // CPF, CNPJ, e-mail, telefone (+55...) ou chave aleatória
   nomeRecebedor:"",      // nome que aparece no banco (máx. 25 letras)
   cidade:"",             // cidade do recebedor (máx. 15 letras)
-  horario:"Delivery · consulte horários no WhatsApp"
+  horario:"Delivery · consulte horários no WhatsApp",
+  googleReviewUrl:""     // link oficial de avaliação do Perfil da Empresa no Google (não inventar)
 };
 const waNumber=()=>String(LOJA.whatsapp||"").replace(/\D/g,"");
 const fmt = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
@@ -495,6 +497,12 @@ function sendReview(){
  if(waNumber())window.open("https://wa.me/"+waNumber()+"?text="+encodeURIComponent(msg),"_blank");
  else{copyText(msg,"Avaliação copiada — cola no WhatsApp da adega");setTimeout(()=>window.open(LOJA.whatsappLink,"_blank"),600)}
 }
+function syncGoogleReview(){const n=document.getElementById("googleReviewNote");if(!n)return;
+ n.textContent=LOJA.googleReviewUrl?"Avaliação no Google pelo link oficial da loja.":"Pra avaliar no Google, a loja precisa ter o Perfil da Empresa no Google e colar aqui o link oficial de avaliação. Por enquanto o botão busca “Bigode Bebidas” no Google Maps."}
+function openGoogleReview(){const url=String(LOJA.googleReviewUrl||"").trim();
+ if(/^https:\/\//i.test(url)){window.open(url,"_blank","noopener");return}
+ toast("Falta o Perfil da Empresa no Google — abrindo a busca no Maps");
+ window.open("https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(LOJA.nome||"Bigode Bebidas"),"_blank","noopener")}
 function confirmAge(){try{localStorage.setItem("adegaAge18","1")}catch(e){}document.getElementById("agebar").hidden=true;toast("Confirmado ✓ Beba com responsabilidade")}
 try{if(localStorage.getItem("adegaAge18"))document.getElementById("agebar").hidden=true}catch(e){}
 /* música opcional, desligada por padrão, sem autoplay */
@@ -512,7 +520,7 @@ function toggleMusic(){const btn=document.getElementById("musicBtn");
 /* ===== Área do dono (PIN local, sem backend) ===== */
 function applyLoja(){document.getElementById("lojaNome").textContent=LOJA.nome;
  document.getElementById("lojaHorario").textContent="● "+(LOJA.horario||"Delivery");
- document.title=LOJA.nome+" | Adega Delivery — Bebidas Geladas, Combos e Gelo"}
+ document.title=LOJA.nome+" | Adega Delivery — Bebidas Geladas, Combos e Gelo";syncGoogleReview()}
 async function pinHash(pin,salt){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+pin));
  return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
 function openAdmin(){const d=document.getElementById("admin");
@@ -549,7 +557,7 @@ let adminDraft=[];
 function adminFill(){const v=(id,val)=>document.getElementById(id).value=val??"";
  v("aNome",LOJA.nome);v("aHorario",LOJA.horario);v("aWhats",LOJA.whatsapp);v("aWhatsLink",LOJA.whatsappLink);
  v("aTaxa",LOJA.taxaEntrega);v("aMinimo",LOJA.pedidoMinimo);v("aPix",LOJA.chavePix);v("aPixNome",LOJA.nomeRecebedor);
- v("aPixCidade",LOJA.cidade);v("aInsta",LOJA.instagram);
+ v("aPixCidade",LOJA.cidade);v("aInsta",LOJA.instagram);v("aGoogleReview",LOJA.googleReviewUrl);
  adminDraft=JSON.parse(JSON.stringify(PRODUCTS));adminRenderProducts()}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function adminRenderProducts(){document.getElementById("adminProducts").innerHTML=adminDraft.map((p,i)=>`
@@ -573,7 +581,7 @@ function adminAddProduct(){adminDraft.push({cat:"Combos",name:"Novo produto",des
 function adminCollect(){const g=id=>document.getElementById(id).value.trim();
  return{loja:{...LOJA,nome:g("aNome")||LOJA.nome,horario:g("aHorario"),whatsapp:g("aWhats").replace(/\D/g,""),
   whatsappLink:g("aWhatsLink"),taxaEntrega:parseFloat(g("aTaxa"))||0,pedidoMinimo:parseFloat(g("aMinimo"))||0,
-  chavePix:g("aPix"),nomeRecebedor:g("aPixNome"),cidade:g("aPixCidade"),instagram:g("aInsta")},
+  chavePix:g("aPix"),nomeRecebedor:g("aPixNome"),cidade:g("aPixCidade"),instagram:g("aInsta"),googleReviewUrl:g("aGoogleReview")},
   products:adminDraft.filter(p=>p.name.trim())}}
 function adminApply(cfg){Object.assign(LOJA,cfg.loja);PRODUCTS=cfg.products;cart=[];filter="Todos";
  applyLoja();renderCats();render();sync()}
