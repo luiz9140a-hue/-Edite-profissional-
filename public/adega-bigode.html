@@ -132,7 +132,7 @@ dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,440px)}dialog::ba
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-top:14px"><a href="https://www.instagram.com/p/DVO7ZMQjwWe/" target="_blank" rel="noopener" style="background:#141414;color:#fff;border-radius:16px;padding:22px 14px;text-align:center;text-decoration:none;font-weight:800">📸 Foto 1<br><small style="color:#f5c518">Ver no Instagram ↗</small></a><a href="https://www.instagram.com/p/DVKn_fsDDrQ/" target="_blank" rel="noopener" style="background:#141414;color:#fff;border-radius:16px;padding:22px 14px;text-align:center;text-decoration:none;font-weight:800">📸 Foto 2<br><small style="color:#f5c518">Ver no Instagram ↗</small></a><a href="https://www.instagram.com/p/DT0E2CMDqa0/" target="_blank" rel="noopener" style="background:#141414;color:#fff;border-radius:16px;padding:22px 14px;text-align:center;text-decoration:none;font-weight:800">📸 Foto 3<br><small style="color:#f5c518">Ver no Instagram ↗</small></a><a href="https://www.instagram.com/p/DGRYnTzPmin/" target="_blank" rel="noopener" style="background:#141414;color:#fff;border-radius:16px;padding:22px 14px;text-align:center;text-decoration:none;font-weight:800">📸 Foto 4<br><small style="color:#f5c518">Ver no Instagram ↗</small></a><a href="https://www.instagram.com/p/DGRYCAlvlfb/" target="_blank" rel="noopener" style="background:#141414;color:#fff;border-radius:16px;padding:22px 14px;text-align:center;text-decoration:none;font-weight:800">📸 Foto 5<br><small style="color:#f5c518">Ver no Instagram ↗</small></a><a href="https://www.instagram.com/p/DGCVwm8MkYx/" target="_blank" rel="noopener" style="background:#141414;color:#fff;border-radius:16px;padding:22px 14px;text-align:center;text-decoration:none;font-weight:800">📸 Foto 6<br><small style="color:#f5c518">Ver no Instagram ↗</small></a></div></section>
 
 <section class="info"><strong>Como funciona</strong><br>1. Escolhe os itens e toca em Adicionar.<br>2. Abre a sacola e confere o total.<br>3. Paga no Pix pelo QR Code ou escolhe cartão/dinheiro na entrega.<br>4. Finaliza no WhatsApp e acompanha o entregador no mapa, igual iFood.<br><br>
-<strong>Bigode Bebidas</strong> · Bebidas geladas, destilados, gelo e muito mais<br>Delivery — consulte horários pelo WhatsApp<br>Instagram: <a href="https://www.instagram.com/bigodebebidas01/" target="_blank" rel="noopener">@bigodebebidas01</a> · Pix e cartão</section>
+<strong>Bigode Bebidas</strong> · Bebidas geladas, destilados, gelo e muito mais<br>Delivery — consulte horários pelo WhatsApp<br>Instagram: <a href="https://www.instagram.com/bigodebebidas01/" target="_blank" rel="noopener noreferrer">@bigodebebidas01</a> · Pix, cartão ou dinheiro<br>🔒 <a href="/privacidade.html">Privacidade e segurança</a> · Nunca pedimos senha, cartão ou código. 🔞 Só maiores de 18.</section>
 </main>
 
 <nav class="bottomnav"><a href="#">Início</a><a href="#grid">Cardápio</a><a href="#rastreio">Rastrear</a><button onclick="openCart()">Sacola (<span id="count">0</span>)</button><button onclick="checkout()">Pedir agora</button></nav>
@@ -141,8 +141,8 @@ dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,440px)}dialog::ba
 
 <dialog id="cart"><h2 style="margin-top:0">Sua sacola</h2><div id="items"></div>
 <div class="item"><strong>Total</strong><strong id="total">R$ 0,00</strong></div>
-<label>Seu nome<input id="nome" placeholder="Ex.: João" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 10px"></label>
-<label>Endereço de entrega<input id="endereco" placeholder="Rua, número, bairro" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 10px"></label>
+<label>Seu nome<input id="nome" maxlength="60" autocomplete="name" placeholder="Ex.: João" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 10px"></label>
+<label>Endereço de entrega<input id="endereco" maxlength="160" autocomplete="street-address" placeholder="Rua, número, bairro" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 10px"></label>
 <label>Pagamento<select id="pagamento" style="width:100%;padding:12px;border:1px solid #ddd;border-radius:12px;margin:6px 0 4px"><option>Pix</option><option>Cartão na entrega</option><option>Dinheiro</option></select></label>
 <div id="pixBox" hidden style="text-align:center;background:#f6fff8;border:1px solid #bfe8cc;border-radius:16px;padding:16px;margin-top:14px">
 <strong>Pague com Pix</strong>
@@ -151,7 +151,7 @@ dialog{border:0;border-radius:20px;padding:20px;width:min(92vw,440px)}dialog::ba
 <textarea id="pixCode" readonly rows="4" style="width:100%;padding:10px;border:1px solid #ddd;border-radius:12px;font-size:12px"></textarea>
 <button class="close" onclick="copyPix()">Copiar código Pix copia-e-cola</button>
 <button class="checkout" onclick="sendOrder()">Já paguei — enviar pedido no WhatsApp</button>
-<p class="small">Confira nome e valor no app do banco antes de confirmar. A adega confirma o recebimento no WhatsApp.</p>
+<p class="small">Confira nome e valor no app do banco antes de confirmar. A adega confirma o recebimento no WhatsApp. 🔒 Nunca pedimos senha, número de cartão ou código de verificação.</p>
 </div>
 <button class="checkout" id="checkoutBtn" onclick="checkout()">Finalizar pedido</button>
 <button class="close" onclick="document.getElementById('cart').close()">Continuar comprando</button></dialog>
@@ -403,7 +403,7 @@ function loadReviews(){try{return JSON.parse(localStorage.getItem("adegaReviews"
 function renderReviews(){const r=loadReviews();if(!r.length)return;
  const avg=(r.reduce((a,x)=>a+x.stars,0)/r.length).toFixed(1).replace(".",",");
  document.getElementById("reviewSummary").textContent="⭐ "+avg+" de 5 · "+r.length+" avaliação(ões) feita(s) neste aparelho. Avaliações de outros clientes chegam pelo WhatsApp da adega.";
- document.getElementById("reviewList").innerHTML=r.slice(-3).reverse().map(x=>`<p class="small">${"★".repeat(x.stars)}${"☆".repeat(5-x.stars)} ${x.text?"“"+x.text.replace(/</g,"&lt;")+"”":""} <span>(${x.code||"pedido"})</span></p>`).join("")}
+ document.getElementById("reviewList").innerHTML=r.slice(-3).reverse().map(x=>`<p class="small">${"★".repeat(x.stars)}${"☆".repeat(5-x.stars)} ${x.text?"“"+x.text.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))+"”":""} <span>(${x.code||"pedido"})</span></p>`).join("")}
 function sendReview(){
  if(!reviewStars){toast("Toca nas estrelas pra dar a nota ⭐");openReview();return}
  const text=document.getElementById("reviewText").value.trim();
